@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本のグルメクイズゲーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="decor decor-one">&#x1F338;</div><div class="decor decor-two">&#x1F361;</div><div class="decor decor-three">&#x1F338;</div>
+
+  <header class="top">
+    <div class="brand-mark">&#x1F363;</div>
+    <div class="brand-copy">
+      <p class="eyebrow">&#x2726; JAPAN FOOD CHALLENGE &#x2726;</p>
+      <h1>日本のグルメクイズ</h1>
+      <p class="sub">食べて・学んで・日本の味を楽しもう！</p>
+    </div>
+    <div class="wallet">
+      <span>&#x1F4B0; 所持金（しょじきん）</span>
+      <strong id="money">&#x00A5;5,000</strong>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="startScreen" class="panel start">
+      <div class="start-ribbon">&#x1F38C; 日本食マスターへの道 &#x1F38C;</div>
+
+      <div class="hero-foods">
+        <span>&#x1F363;</span>
+        <span>&#x1F35C;</span>
+        <span>&#x1F364;</span>
+        <span>&#x1F361;</span>
+        <span>&#x1F419;</span>
+      </div>
+
+      <h2>日本の食べ物をどれくらい知っている？</h2>
+      <p>最初に<strong>5,000円</strong>をもらいます。好きな料理を選んで、写真を見ながらクイズに挑戦しよう！</p>
+
+      <div class="rule-row">
+        <span>&#x1F31F; 正解すると賞金ゲット！</span>
+        <span>&#x1F3AF; 全3ラウンド</span>
+        <span>&#x1F525; だんだん難しくなる</span>
+      </div>
+
+      <button id="startBtn" class="primary">
+        ゲームスタート！ <span>&#x25B6;</span>
+      </button>
+
+      <p class="tiny-note">準備はいいですか？それでは、スタート！</p>
+    </section>
+
+    <section id="gameScreen" class="hidden">
+      <div class="status-row">
+        <span id="roundLabel" class="pill">ROUND 1</span>
+        <span id="difficulty" class="difficulty">難易度（なんいど）：かんたん</span>
+        <span id="progress" class="progress-pill">1 / 3</span>
+      </div>
+
+      <section class="panel game-panel">
+        <div class="section-heading">
+          <span class="heading-icon">&#x1F371;</span>
+          <div>
+            <h2 id="sectionTitle">食べ物を選ぼう！</h2>
+            <p id="instruction">好きな食べ物を一つ選んでください。</p>
+          </div>
+        </div>
+
+        <div id="foodChoices" class="food-grid"></div>
+      </section>
+
+      <section id="questionPanel" class="panel question-panel hidden">
+        <div class="question-head">
+          <span id="questionRound" class="pill">第1ラウンド</span>
+          <span id="rewardText" class="reward">正解賞金：&#x00A5;1,000</span>
+        </div>
+
+        <div id="timerPanel" class="timer-panel">
+          <div class="lucky-cat" id="luckyCat">
+            <img src="common/img/maneki_neko_timer.svg" alt="時間を知らせる招き猫">
+            <span>招き猫タイマー</span>
+          </div>
+
+          <div class="timer-info">
+            <span>&#x23F1; 残り時間（のこりじかん）</span>
+            <strong><b id="timerNumber">15</b> 秒</strong>
+            <div class="timer-track">
+              <i id="timerBar"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-layout">
+          <div class="question-copy">
+            <div class="question-tag">&#x2753; QUIZ TIME</div>
+            <h2 id="questionText"></h2>
+            <p class="hint">正しい答えを4つの中から選んでください！</p>
+          </div>
+
+          <img id="foodImage" class="food-image" src="" alt="料理の写真">
+        </div>
+
+        <div id="answers" class="answers"></div>
+
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+
+        <button id="nextBtn" class="primary hidden">
+          次へ進む <span>&#x279C;</span>
+        </button>
+      </section>
+    </section>
+
+    <section id="resultScreen" class="panel result hidden">
+      <div class="trophy">&#x1F3C6;</div>
+
+      <div class="start-ribbon">
+        &#x1F389; CHALLENGE COMPLETE &#x1F389;
+      </div>
+
+      <h2>ゲーム終了！</h2>
+      <p id="resultMessage"></p>
+
+      <p class="final-money">
+        最終所持金（さいしゅうしょじきん）
+        <strong id="finalMoney"></strong>
+      </p>
+
+      <div class="bonus-note">
+        &#x26A1; スピードボーナス合計：
+        <strong id="finalBonus">&#x00A5;0</strong>
+      </div>
+
+      <div class="leaderboard-box">
+        <h3>&#x1F3C6; チャンピオンランキング TOP 5</h3>
+
+        <p>名前を入力してスコアを登録しよう！高得点の5人がランキングに残ります。</p>
+
+        <div class="name-entry">
+          <input id="playerName" type="text" maxlength="16" placeholder="プレイヤーの名前" autocomplete="off">
+          <button id="saveScoreBtn" class="save-score">登録する</button>
+        </div>
+
+        <p id="rankMessage" class="rank-message" aria-live="polite"></p>
+
+        <ol id="leaderboardList" class="leaderboard-list"></ol>
+      </div>
+
+      <button id="restartBtn" class="primary">
+        もう一度プレイ！ &#x21BB;
+      </button>
+    </section>
+
+    <footer>
+      <span>&#x1F338;</span>
+      制作：グエン　タンタンー24051ー卒業制作
+      <span>&#x1F338;</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
